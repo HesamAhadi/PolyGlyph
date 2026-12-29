@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyglyph"
+version = "1.0.0"
+description = "Face-aware pure-ink multi-script Unicode art modeler with interactive mouse-wheel LOD scrolling"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "HesamAhadi" }]
+keywords = ["unicode-art", "ascii-art", "generative-art", "mediapipe", "typography", "html5-canvas", "creative-coding"]
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+]
+
+[project.optional-dependencies]
+face = ["mediapipe>=0.10.14"]
+
+[project.scripts]
+polyglyph = "polyglyph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
